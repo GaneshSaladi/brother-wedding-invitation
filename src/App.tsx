@@ -19,16 +19,18 @@ declare global {
 const EVENTS: EventDetails[] = [
   {
     type: 'Marriage',
-    start: '2027-02-14T09:30:00+05:30',
-    venue: 'Church / Hall Name',
-    place: 'Area, City',
+    start: '2026-12-13T19:00:00+05:30',
+    venue: 'Surya Prabha function Hall',
+    place: 'Narava,Visakhapatnam, Andhra Pradesh 530012',// Kotta Narava, Andhra Pradesh 530012
   },
-  {
-    type: 'Reception',
-    start: '2027-02-18T18:00:00+05:30',
-    venue: 'Reception Hall Name',
-    place: 'Area, City',
-  },
+  // will use this
+  // {
+  //   type: 'Reception',
+  //   start: '2027-02-18T18:00:00+05:30',
+  //   venue: 'Reception Hall Name',
+  //   place: 'Area, City',
+  // },
+  
 ]
 
 const FALLING = ['🌹', '🌸', '🪶', '💗', '🌷', '🤍', '🌺', '🪶']
@@ -288,10 +290,10 @@ function App() {
         aria-label="Open wedding invitation"
       >
         <span className="env">
-          <span className="letter">Groom<br />&amp;<br />Bride</span>
+          <span className="letter">Venkatesh Prasad<br />&amp;<br />Sowmya</span>
           <span className="pocket" />
           <span className="flap" />
-          <span className="seal">G&amp;B</span>
+          <span className="seal">V&amp;S</span>
         </span>
         <span className="small">Touch here to open</span>
       </button>
@@ -335,10 +337,10 @@ function App() {
       <main>
         <section>
           <p className="small">Wedding Invitation</p>
-          <h1>Groom Name<br />&amp;<br />Bride Name</h1>
+          <h1>Venkatesh Prasad<br />&amp;<br />Sowmya</h1>
           <p>With the blessings of our families,<br />please join us as we begin our life together.</p>
-          <div className="person"><h3>Groom Name</h3><p>Son of Mr. Father &amp; Mrs. Mother</p></div>
-          <div className="person"><h3>Bride Name</h3><p>Daughter of Mr. Father &amp; Mrs. Mother</p></div>
+          <div className="person"><h3>Venkatesh Prasad</h3><p>Son of Mr. Ramarao &amp; Mrs. Jaya Lalitha</p></div>
+          <div className="person"><h3>Sowmya</h3><p>Daughter of Mr. Sri Rama chandra murthy &amp; Mrs. Satya Bhanu</p></div>
         </section>
 
         <section>
