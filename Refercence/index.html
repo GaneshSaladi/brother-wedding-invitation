@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Groom &amp; Bride | Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f1;--card:#ffffffcc;--gold:#b83a64;--text:#5a3641}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Montserrat,sans-serif;font-weight:300;text-align:center;line-height:1.7}
+body.locked{overflow:hidden}
+main{max-width:480px;margin:auto}
+section{padding:64px 22px;border-bottom:1px solid #d9819b22}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400}
+h1{font-family:'Great Vibes',cursive;font-size:3.6rem;color:var(--gold);line-height:1.25}
+h2{font-size:2.1rem;margin-bottom:20px}
+.small{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.cover{position:fixed;inset:0;z-index:10;background:radial-gradient(circle,#241d14,#080808);display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;color:var(--gold);width:100%;cursor:pointer;transition:opacity .8s,visibility .8s}
+.cover.gone{opacity:0;visibility:hidden}
+.seal{width:110px;height:110px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:2.4rem 'Great Vibes';margin-bottom:24px;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 30px #d9819b66}}
+.person{margin-top:28px}.person h3{font-size:1.8rem;color:var(--gold)}
+.photo{width:100%;display:block;border-radius:140px 140px 14px 14px;border:1px solid #d9819b66;margin-top:18px;aspect-ratio:4/5;object-fit:cover}
+.scratch{position:relative;width:280px;height:110px;margin:0 auto;border-radius:14px;overflow:hidden;background:var(--card);display:grid;place-items:center;font:1.5rem 'Cormorant Garamond';color:var(--gold)}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.count div,.event{background:var(--card);border:1px solid #d9819b44;border-radius:14px}
+.count div{padding:14px 0;font-size:.6rem;letter-spacing:.15em}
+.count b{display:block;font:2rem 'Cormorant Garamond';color:var(--gold)}
+.event{padding:28px 18px;margin-top:20px}.event .day{font:4rem 'Cormorant Garamond';color:var(--gold);line-height:1.1}
+.btn{display:inline-block;margin:14px 4px 0;padding:10px 18px;border:1px solid var(--gold);border-radius:30px;background:none;color:var(--text);text-decoration:none;font:500 .72rem Montserrat;cursor:pointer}
+.music{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);z-index:5;cursor:pointer}
+
+/* animations */
+.cover{transition:opacity 1.2s,visibility 1.2s,transform 1.2s}.cover.gone{transform:scale(1.35)}
+
+/* envelope opening */
+.cover.gone{transform:none}
+.env{position:relative;width:280px;height:180px;margin:90px 0 40px;background:#2a2118;perspective:900px;display:block}
+.env>span{position:absolute}
+.letter{left:16px;right:16px;top:12px;height:156px;background:#f3ead9;color:#6d5326;font:1.5rem/1.3 'Great Vibes',cursive;padding-top:10px;z-index:2;transition:transform 1s .7s}
+.pocket{inset:0;background:#4a3a25;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3}
+.flap{left:0;top:0;width:100%;height:100px;background:#5a472c;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .8s,z-index 0s .4s}
+.env .seal{left:105px;top:65px;width:70px;height:70px;margin:0;font-size:1.5rem;background:#15120f;color:var(--gold);z-index:5;transition:opacity .4s}
+.cover.open .seal{opacity:0;animation:none}
+.cover.open .flap{transform:rotateX(180deg);z-index:1}
+.cover.open .letter{transform:translateY(-90px)}
+
+/* bright envelope: remove class="bright" on the cover button for the brown one */
+.cover.bright{background:radial-gradient(circle,#fff6f1,#ffd3de);color:#b0305c}
+.bright .small{color:#b0305c}
+.bright .env{background:#d9486f;filter:drop-shadow(0 14px 18px #b0305c44)}
+.bright .pocket{background:radial-gradient(circle,#fff5 2px,transparent 3px) 0 0/22px 22px,#ff8fab}
+.bright .flap{background:#ff6f91}
+.bright .letter{background:#fffaf5;color:#b0305c}
+.bright .env .seal{background:#e63963;color:#fff;border:3px double #fff}
+.env::after{content:'♥  ♥  ♥';position:absolute;left:0;right:0;bottom:14px;z-index:3;color:#fff9;letter-spacing:6px;white-space:pre}
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.show{opacity:1;transform:none}
+/* scratch + hearts */
+.scratch canvas{transition:opacity .7s}.scratch canvas.done{opacity:0;pointer-events:none}
+.heart{position:fixed;z-index:20;pointer-events:none;transform:translate(-50%,-50%);animation:pop 1.4s ease-out forwards}
+@keyframes pop{to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.8);opacity:0}}
+/* mobile first: styles above are for phones, larger screens below */
+main{width:100%;overflow-x:hidden}
+h1{font-size:clamp(2.6rem,13vw,3.6rem)}
+.btn{min-height:44px;display:inline-flex;align-items:center}
+.music{bottom:calc(16px + env(safe-area-inset-bottom))}
+@media (min-width:768px){main{max-width:560px}section{padding:88px 32px}h1{font-size:4.2rem}}
+
+/* romantic pink + cream */
+body{background:linear-gradient(180deg,#fff8f1,#ffe8ee 30%,#fff8f1 55%,#ffe8ee 80%,#fff8f1) var(--bg)}
+.count div,.event{box-shadow:0 10px 30px #b83a641a}
+section:not(:last-child)::after{content:'❀  ♥  ❀';display:block;white-space:pre;color:#d9819b;margin-top:40px;letter-spacing:4px}
+.photo{border:6px solid #fff;box-shadow:0 14px 34px #b83a6433}
+.music{width:52px;height:52px;display:grid;place-items:center;background:#b83a64;color:#fff;border:3px solid #fff;box-shadow:0 6px 18px #b83a6455}
+.petal{position:fixed;top:-40px;left:0;z-index:11;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--drift),calc(100vh + 80px)) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}}
+</style>
+</head>
+<body class="locked">
+
+<button class="cover bright" id="cover"><span class="env"><span class="letter">Groom<br>&amp;<br>Bride</span><span class="pocket"></span><span class="flap"></span><span class="seal">G&amp;B</span></span><span class="small">Touch here to open</span></button>
+<button class="music" id="musicBtn" aria-label="Play music"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path id="icon" d="M8 5v14l11-7z"/></svg></button>
+<audio id="song" src="/music.wav" loop></audio>
+
+<main>
+<section>
+  <p class="small">Wedding Invitation</p>
+  <h1>Groom Name<br>&amp;<br>Bride Name</h1>
+  <p>With the blessings of our families,<br>please join us as we begin our life together.</p>
+  <div class="person"><h3>Groom Name</h3><p>Son of Mr. Father &amp; Mrs. Mother</p></div>
+  <div class="person"><h3>Bride Name</h3><p>Daughter of Mr. Father &amp; Mrs. Mother</p></div>
+</section>
+
+<section>
+  <p class="small">One day to remember</p>
+  <h2>Save the Date</h2>
+  <div class="scratch"><span id="dateText"></span><canvas id="scratch" width="280" height="110"></canvas></div>
+  <p class="small" style="margin:12px 0 36px">scratch to reveal</p>
+  <h2>Counting Down</h2>
+  <div class="count">
+    <div><b id="d">0</b>DAYS</div><div><b id="h">0</b>HOURS</div><div><b id="m">0</b>MINS</div><div><b id="s">0</b>SECS</div>
+  </div>
+</section>
+
+<section><h2>Wedding Events</h2><div id="events"></div></section>
+
+<section>
+  <h2>Our Moments</h2>
+  <!-- Put your photos in public/photos and update src -->
+  <img class="photo" alt="Photo 1" src="/photos/photo1.svg">
+  <img class="photo" alt="Photo 2" src="/photos/photo2.svg">
+  <img class="photo" alt="Photo 3" src="/photos/photo3.svg">
+</section>
+
+<section><h1>See you there</h1><p>Your presence will make our day complete.</p></section>
+</main>
+
+<script>
+/* ===== EDIT YOUR EVENT DETAILS HERE (times are India time) ===== */
+const EVENTS = [
+  {type:"Marriage",  start:"2027-02-14T09:30:00+05:30", venue:"Church / Hall Name", place:"Area, City"},
+  {type:"Reception", start:"2027-02-18T18:00:00+05:30", venue:"Reception Hall Name", place:"Area, City"}
+];
+/* =============================================================== */
+
+const $ = id => document.getElementById(id);
+const fmt = (date,o) => new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',...o}).format(date);
+const wedding = new Date(EVENTS[0].start);
+$('dateText').textContent = fmt(wedding,{day:'numeric',month:'long',year:'numeric'});
+
+EVENTS.forEach(e=>{
+  const t = new Date(e.start);
+  const el = document.createElement('div');
+  el.className = 'event';
+  el.innerHTML = `<p class="small">${e.type}</p><div class="day">${fmt(t,{day:'numeric'})}</div>
+    <p>${fmt(t,{month:'long'})} ${fmt(t,{year:'numeric'})} • ${fmt(t,{weekday:'long'})}<br>${fmt(t,{hour:'numeric',minute:'2-digit'})}</p>
+    <h2 style="margin:14px 0 0">${e.venue}</h2><p>${e.place}</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+', '+e.place)}">Open Map</a>
+    <button class="btn">Add to Calendar</button>`;
+  el.querySelector('button').onclick = ()=>{
+    const z = d => d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//invite//EN","BEGIN:VEVENT",
+      "UID:"+z(t)+"@invite","DTSTAMP:"+z(new Date()),"DTSTART:"+z(t),"DTEND:"+z(new Date(+t+3*36e5)),
+      "SUMMARY:"+e.type,"LOCATION:"+(e.venue+', '+e.place).replace(/,/g,'\\,'),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+    a.download = e.type+'.ics'; a.click();
+  };
+  $('events').appendChild(el);
+});
+
+function tick(){
+  let x = Math.max(0, Math.floor((wedding - Date.now())/1000));
+  $('d').textContent = Math.floor(x/86400);
+  $('h').textContent = Math.floor(x/3600)%24;
+  $('m').textContent = Math.floor(x/60)%60;
+  $('s').textContent = x%60;
+}
+tick(); setInterval(tick,1000);
+
+// scratch card
+const c = $('scratch'), g = c.getContext('2d');
+g.fillStyle = '#e58aa5'; g.fillRect(0,0,280,110);
+g.globalCompositeOperation = 'destination-out';
+let down = false;
+function rub(ev){
+  if(!down) return;
+  const r = c.getBoundingClientRect();
+  g.beginPath(); g.arc((ev.clientX-r.left)*280/r.width,(ev.clientY-r.top)*110/r.height,18,0,7); g.fill();
+}
+c.onpointerdown = e=>{down=true; rub(e)};
+c.onpointermove = e=>{ rub(e); if(down) checkScratch(); };
+window.onpointerup = window.onpointercancel = ()=>{ down=false; checkScratch(); };
+
+let revealed = false;
+function checkScratch(){
+  if(revealed) return;
+  const px = g.getImageData(0,0,280,110).data;
+  let clear = 0;
+  for(let i=3;i<px.length;i+=4) if(px[i]===0) clear++;
+  if(clear/(280*110) < 0.5) return;
+  revealed = true; c.classList.add('done'); burst(c.getBoundingClientRect());
+}
+function burst(r){
+  const icons = ['❤️','💖','💕','💗','💘'];
+  for(let i=0;i<36;i++){
+    const s = document.createElement('span'); s.className = 'heart'; s.textContent = icons[i%icons.length];
+    const a = Math.random()*Math.PI*2, d = 60+Math.random()*130;
+    s.style.cssText = `left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;font-size:${14+Math.random()*16}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-60}px`;
+    document.body.appendChild(s); setTimeout(()=>s.remove(),1500);
+  }
+}
+
+// open + music
+const song = $('song');
+$('cover').onclick = ()=>{
+  const c = $('cover');
+  if(c.classList.contains('open')) return;
+  c.classList.add('open'); toggleMusic();
+  setTimeout(()=>{ c.classList.add('gone'); document.body.classList.remove('locked'); startReveal(); }, 2400);
+};
+$('musicBtn').onclick = toggleMusic;
+
+// plays your song file; if it is missing or broken, plays a built-in tune instead
+let audio, timer, useTune = false;
+function setIcon(playing){
+  $('icon').setAttribute('d', playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M8 5v14l11-7z');
+  $('musicBtn').setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+}
+song.onplay = ()=>setIcon(true);
+song.onpause = ()=>setIcon(false);
+function toggleMusic(){
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  audio = audio || new Ctx(); audio.resume();   // must start inside the tap
+  if(useTune) return timer ? stopTune() : startTune();
+  if(!song.paused) return song.pause();
+  song.play().catch(err=>{ console.warn('Song did not play:',err.message); useTune = true; startTune(); });
+}
+function startTune(){
+  const notes = [523,659,784,1047,784,659]; let n = 0;
+  const play = ()=>{
+    const o = audio.createOscillator(), v = audio.createGain(), t = audio.currentTime;
+    o.frequency.value = notes[n++%notes.length];
+    v.gain.setValueAtTime(.2,t); v.gain.exponentialRampToValueAtTime(.001,t+.9);
+    o.connect(v).connect(audio.destination); o.start(t); o.stop(t+.9);
+  };
+  play(); timer = setInterval(play,500); setIcon(true);
+}
+function stopTune(){ clearInterval(timer); timer = null; setIcon(false); }
+
+// text and cards glide in while scrolling
+const io = new IntersectionObserver(list=>{
+  list.filter(e=>e.isIntersecting).forEach((e,i)=>{
+    e.target.style.transitionDelay = i*0.15+'s';
+    e.target.classList.add('show'); io.unobserve(e.target);
+  });
+},{threshold:.15});
+const targets = document.querySelectorAll('main section>:not(#events), .event');
+targets.forEach(el=>el.classList.add('reveal'));
+function startReveal(){ targets.forEach(el=>io.observe(el)); }
+
+
+// falling roses, flowers, feathers and hearts (shows on the cover and inside)
+const FALLING = ['🌹','🌸','🪶','💗','🌷','🤍','🌺','🪶'];
+for(let i=0;i<22;i++){
+  const p=document.createElement('span'); p.className='petal'; p.setAttribute('aria-hidden','true');
+  p.textContent=FALLING[i%FALLING.length];
+  p.style.cssText=`left:${Math.random()*96}vw;font-size:${12+Math.random()*12}px;opacity:${.45+Math.random()*.4};animation-duration:${8+Math.random()*8}s;animation-delay:${-Math.random()*16}s;--drift:${Math.random()*100-50}px`;
+  document.body.appendChild(p);
+}
+</script>
+</body>
+</html>
